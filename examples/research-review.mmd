@@ -1,0 +1,29 @@
+flowchart TD
+    N1(["开始"]):::c_start
+    N2["搜索调研资料"]:::c_tool
+    N3["记录调研轮次"]:::c_custom
+    N4["评估调研结果"]:::c_llm
+    N5{"是否达到准出条件"}:::c_branch
+    N6["生成调研报告"]:::c_llm
+    N7["补充调研"]:::c_tool
+    N8["人工复核"]:::c_human
+    N9(["结束"]):::c_end
+
+    N1 --> N2
+    N2 --> N3
+    N3 --> N4
+    N4 --> N5
+    N5 -->|"调研完成 为真"| N6
+    N5 -->|"调研完成 为假 且 调研轮次 #60; 5"| N7
+    N5 -->|"默认路径"| N8
+    N7 --> N3
+    N8 --> N9
+    N6 --> N9
+
+    classDef c_start fill:#e3f9f1,stroke:#16b483,color:#1e293b
+    classDef c_tool fill:#f1eaff,stroke:#8d60ee,color:#1e293b
+    classDef c_custom fill:#eef2f8,stroke:#647895,color:#1e293b
+    classDef c_llm fill:#e7efff,stroke:#4375fa,color:#1e293b
+    classDef c_branch fill:#fff2dd,stroke:#f59a25,color:#1e293b
+    classDef c_human fill:#ffe9f2,stroke:#ee649b,color:#1e293b
+    classDef c_end fill:#ffeaed,stroke:#f05d6a,color:#1e293b

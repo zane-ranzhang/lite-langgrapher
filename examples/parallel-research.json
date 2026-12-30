@@ -1,0 +1,194 @@
+{
+  "version": 6,
+  "variables": [
+    {
+      "name": "调研主题",
+      "type": "text"
+    },
+    {
+      "name": "内部资料",
+      "type": "text"
+    },
+    {
+      "name": "公开资料",
+      "type": "text"
+    },
+    {
+      "name": "调研报告",
+      "type": "text"
+    }
+  ],
+  "name": "并行调研与汇总",
+  "nodes": [
+    {
+      "id": "start",
+      "position": {
+        "x": 286,
+        "y": 0
+      },
+      "data": {
+        "kind": "start",
+        "name": "开始",
+        "note": "",
+        "model": "",
+        "outputs": [
+          "调研主题"
+        ]
+      }
+    },
+    {
+      "id": "parallel",
+      "position": {
+        "x": 202,
+        "y": 126
+      },
+      "data": {
+        "kind": "parallel",
+        "name": "并行分发",
+        "note": "",
+        "model": "",
+        "inputs": [
+          "调研主题"
+        ]
+      }
+    },
+    {
+      "id": "retriever",
+      "position": {
+        "x": 0,
+        "y": 280
+      },
+      "data": {
+        "kind": "retriever",
+        "name": "检索内部知识库",
+        "note": "",
+        "model": "",
+        "inputs": [
+          "调研主题"
+        ],
+        "output": "内部资料"
+      }
+    },
+    {
+      "id": "tool",
+      "position": {
+        "x": 404,
+        "y": 280
+      },
+      "data": {
+        "kind": "tool",
+        "name": "搜索公开资料",
+        "note": "",
+        "model": "",
+        "inputs": [
+          "调研主题"
+        ],
+        "output": "公开资料",
+        "failure": {
+          "timeout": 30,
+          "retries": 2,
+          "delay": 3,
+          "action": "stop"
+        }
+      }
+    },
+    {
+      "id": "join",
+      "position": {
+        "x": 202,
+        "y": 434
+      },
+      "data": {
+        "kind": "join",
+        "name": "结果汇合",
+        "note": "",
+        "model": "",
+        "join": {
+          "mode": "all"
+        },
+        "inputs": [
+          "内部资料",
+          "公开资料"
+        ]
+      }
+    },
+    {
+      "id": "llm",
+      "position": {
+        "x": 202,
+        "y": 588
+      },
+      "data": {
+        "kind": "llm",
+        "name": "生成报告",
+        "note": "对照两个来源，总结结论并标出分歧。",
+        "model": "GPT-4o",
+        "inputs": [
+          "内部资料",
+          "公开资料"
+        ],
+        "output": "调研报告"
+      }
+    },
+    {
+      "id": "end",
+      "position": {
+        "x": 286,
+        "y": 742
+      },
+      "data": {
+        "kind": "end",
+        "name": "结束",
+        "note": "",
+        "model": "",
+        "inputs": [
+          "调研报告"
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "nbckf2y1gupk0g",
+      "source": "start",
+      "target": "parallel",
+      "caption": ""
+    },
+    {
+      "id": "n14009v317ldvq0",
+      "source": "parallel",
+      "target": "retriever",
+      "caption": ""
+    },
+    {
+      "id": "n1lwqgv91nnqot5",
+      "source": "parallel",
+      "target": "tool",
+      "caption": ""
+    },
+    {
+      "id": "n1wwwydfh9fx2i",
+      "source": "retriever",
+      "target": "join",
+      "caption": ""
+    },
+    {
+      "id": "n1cvv53bq4nwtg",
+      "source": "tool",
+      "target": "join",
+      "caption": ""
+    },
+    {
+      "id": "n13gsmzoan351m",
+      "source": "join",
+      "target": "llm",
+      "caption": ""
+    },
+    {
+      "id": "nnvr4ckluie02",
+      "source": "llm",
+      "target": "end",
+      "caption": ""
+    }
+  ]
+}

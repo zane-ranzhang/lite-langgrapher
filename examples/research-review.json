@@ -1,0 +1,258 @@
+{
+  "version": 5,
+  "variables": [
+    {
+      "name": "准出条件",
+      "type": "text",
+      "description": "例如，覆盖五家竞品的定价、功能和来源。"
+    },
+    {
+      "name": "调研资料",
+      "type": "text"
+    },
+    {
+      "name": "调研轮次",
+      "type": "number"
+    },
+    {
+      "name": "调研完成",
+      "type": "boolean"
+    },
+    {
+      "name": "待补充信息",
+      "type": "list"
+    }
+  ],
+  "name": "调研与准出判断",
+  "nodes": [
+    {
+      "id": "start",
+      "position": {
+        "x": -74,
+        "y": 0
+      },
+      "data": {
+        "kind": "start",
+        "name": "开始",
+        "note": "提供调研主题和准出条件。",
+        "model": "",
+        "outputs": [
+          "准出条件"
+        ]
+      }
+    },
+    {
+      "id": "search",
+      "position": {
+        "x": -158,
+        "y": 108
+      },
+      "data": {
+        "kind": "tool",
+        "name": "搜索调研资料",
+        "note": "根据用户的调研主题搜索资料，保留来源。",
+        "model": "",
+        "output": "调研资料"
+      }
+    },
+    {
+      "id": "count",
+      "position": {
+        "x": -158,
+        "y": 252
+      },
+      "data": {
+        "kind": "custom",
+        "name": "记录调研轮次",
+        "note": "每轮将调研轮次加一，初始值为零。",
+        "model": "",
+        "output": "调研轮次"
+      }
+    },
+    {
+      "id": "assess",
+      "position": {
+        "x": -158,
+        "y": 396
+      },
+      "data": {
+        "kind": "llm",
+        "name": "评估调研结果",
+        "note": "逐项核对以下要求，全部满足才算完成。列出缺失信息。\n{{准出条件}}\n{{调研资料}}",
+        "model": "GPT-4o",
+        "structured": true,
+        "outputs": [
+          "调研完成",
+          "待补充信息"
+        ]
+      }
+    },
+    {
+      "id": "decision",
+      "position": {
+        "x": -158,
+        "y": 546
+      },
+      "data": {
+        "kind": "branch",
+        "name": "是否达到准出条件",
+        "note": "最多调研五轮。",
+        "model": ""
+      }
+    },
+    {
+      "id": "report",
+      "position": {
+        "x": -158,
+        "y": 769
+      },
+      "data": {
+        "kind": "llm",
+        "name": "生成调研报告",
+        "note": "整理结论并列出来源。\n{{调研资料}}",
+        "model": "GPT-4o"
+      }
+    },
+    {
+      "id": "supplement",
+      "position": {
+        "x": 272,
+        "y": 769
+      },
+      "data": {
+        "kind": "tool",
+        "name": "补充调研",
+        "note": "根据缺失信息补查，合并已有资料并保留来源。",
+        "model": "",
+        "inputs": [
+          "调研资料",
+          "待补充信息"
+        ],
+        "output": "调研资料"
+      }
+    },
+    {
+      "id": "review",
+      "position": {
+        "x": -588,
+        "y": 769
+      },
+      "data": {
+        "kind": "human",
+        "name": "人工复核",
+        "note": "达到轮次上限，请人工确认尚未解决的问题。",
+        "model": "",
+        "inputs": [
+          "调研资料",
+          "待补充信息"
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "position": {
+        "x": -74,
+        "y": 958
+      },
+      "data": {
+        "kind": "end",
+        "name": "结束",
+        "note": "交付调研报告或人工复核结果。",
+        "model": ""
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "n6xvhu08z2pao",
+      "source": "start",
+      "target": "search",
+      "caption": ""
+    },
+    {
+      "id": "nogycgemno4rm",
+      "source": "search",
+      "target": "count",
+      "caption": ""
+    },
+    {
+      "id": "n12hcygqwe8iyd",
+      "source": "count",
+      "target": "assess",
+      "caption": ""
+    },
+    {
+      "id": "nlsuxug5prq5f",
+      "source": "assess",
+      "target": "decision",
+      "caption": ""
+    },
+    {
+      "id": "neayoy01hwhmj3",
+      "source": "decision",
+      "target": "report",
+      "rule": {
+        "mode": "all",
+        "tests": [
+          {
+            "variable": "调研完成",
+            "op": "yes",
+            "value": ""
+          }
+        ]
+      },
+      "caption": ""
+    },
+    {
+      "id": "nhobycd1z0oylq",
+      "source": "decision",
+      "target": "supplement",
+      "rule": {
+        "mode": "all",
+        "tests": [
+          {
+            "variable": "调研完成",
+            "op": "no",
+            "value": ""
+          },
+          {
+            "variable": "调研轮次",
+            "op": "lt",
+            "value": "5"
+          }
+        ]
+      },
+      "caption": ""
+    },
+    {
+      "id": "n1lgpuvo1y1ag1x",
+      "source": "decision",
+      "target": "review",
+      "rule": {
+        "mode": "default",
+        "tests": []
+      },
+      "caption": ""
+    },
+    {
+      "sourceHandle": "right",
+      "targetHandle": "right",
+      "id": "nfrt1i3lby8bh",
+      "source": "supplement",
+      "target": "count",
+      "caption": ""
+    },
+    {
+      "id": "nrn0wl41nvh6ru",
+      "source": "review",
+      "target": "end",
+      "caption": ""
+    },
+    {
+      "id": "n16a5zukre06h8",
+      "source": "report",
+      "target": "end",
+      "caption": ""
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+flowchart LR
+    N1(["开始"]):::c_start
+    N2["并行分发"]:::c_parallel
+    N3["检索内部知识库"]:::c_retriever
+    N4["搜索公开资料 · 30 秒 · 重试 2 次 · 终止流程"]:::c_tool
+    N5["结果汇合 · 等待全部完成"]:::c_join
+    N6["生成报告"]:::c_llm
+    N7(["结束"]):::c_end
+
+    N1 --> N2
+    N2 --> N3
+    N2 --> N4
+    N3 --> N5
+    N4 --> N5
+    N5 --> N6
+    N6 --> N7
+
+    classDef c_start fill:#e3f9f1,stroke:#16b483,color:#1e293b
+    classDef c_parallel fill:#e0f3ff,stroke:#178ed0,color:#1e293b
+    classDef c_retriever fill:#ddf8f6,stroke:#0cafa7,color:#1e293b
+    classDef c_tool fill:#f1eaff,stroke:#8d60ee,color:#1e293b
+    classDef c_join fill:#eeeaff,stroke:#7357e8,color:#1e293b
+    classDef c_llm fill:#e7efff,stroke:#4375fa,color:#1e293b
+    classDef c_end fill:#ffeaed,stroke:#f05d6a,color:#1e293b

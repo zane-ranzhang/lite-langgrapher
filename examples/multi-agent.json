@@ -1,0 +1,238 @@
+{
+  "version": 4,
+  "name": "知识问答与人工复核",
+  "nodes": [
+    {
+      "id": "start",
+      "position": {
+        "x": 132,
+        "y": -296
+      },
+      "data": {
+        "kind": "start",
+        "name": "开始",
+        "note": "用户的问题",
+        "model": "",
+        "agentId": "n1b24uk1a1um4a"
+      }
+    },
+    {
+      "id": "rewrite",
+      "position": {
+        "x": 48,
+        "y": -170
+      },
+      "data": {
+        "kind": "llm",
+        "name": "改写查询",
+        "note": "结合上下文将问题改写为简短、独立的检索语句。",
+        "model": "GPT-4o",
+        "agentId": "n1b24uk1a1um4a"
+      }
+    },
+    {
+      "id": "lookup",
+      "position": {
+        "x": 48,
+        "y": -16
+      },
+      "data": {
+        "kind": "retriever",
+        "name": "查找相关文档",
+        "note": "检索内部知识库，选出最匹配的 5 个片段并保留来源。",
+        "model": "",
+        "agentId": "n1b24uk1a1um4a"
+      }
+    },
+    {
+      "id": "reply",
+      "position": {
+        "x": 48,
+        "y": 138
+      },
+      "data": {
+        "kind": "llm",
+        "name": "生成带引用的答复",
+        "note": "依据文档起草带引用的答复。资料不足时标记待补充的问题。",
+        "model": "GPT-4o",
+        "agentId": "n1b24uk1a1um4a"
+      }
+    },
+    {
+      "id": "end",
+      "position": {
+        "x": 132,
+        "y": 292
+      },
+      "data": {
+        "kind": "end",
+        "name": "结束",
+        "note": "把答复初稿、引用和原始问题交给复核助手",
+        "model": "",
+        "agentId": "n1b24uk1a1um4a"
+      }
+    },
+    {
+      "id": "n1b24uk1a1um4a",
+      "position": {
+        "x": 0,
+        "y": -392
+      },
+      "data": {
+        "kind": "agent",
+        "name": "知识问答助手",
+        "note": "检索文档，起草带引用的回答",
+        "model": ""
+      }
+    },
+    {
+      "id": "n1nek31h1hyk823",
+      "position": {
+        "x": 834,
+        "y": -308
+      },
+      "data": {
+        "kind": "start",
+        "name": "开始",
+        "note": "接收用户问题、答复初稿和引用",
+        "model": "",
+        "agentId": "n1k3atoaonlgeb"
+      }
+    },
+    {
+      "id": "n1s13vpb1xwwgj9",
+      "position": {
+        "x": 750,
+        "y": -176
+      },
+      "data": {
+        "kind": "llm",
+        "name": "核对与修订",
+        "note": "核对答复和来源是否一致。如有审核意见，根据意见修改。",
+        "model": "GPT-4o",
+        "agentId": "n1k3atoaonlgeb"
+      }
+    },
+    {
+      "id": "n1skhxsmdy7e5p",
+      "position": {
+        "x": 644,
+        "y": -16
+      },
+      "data": {
+        "kind": "human",
+        "name": "审核草稿",
+        "note": "请审核内容，返回是否通过与修改意见。",
+        "model": "",
+        "agentId": "n1k3atoaonlgeb"
+      }
+    },
+    {
+      "id": "nwaadqxca37fi",
+      "position": {
+        "x": 750,
+        "y": 144
+      },
+      "data": {
+        "kind": "branch",
+        "name": "是否通过审核",
+        "note": "按人工审核结果分流。",
+        "model": "",
+        "agentId": "n1k3atoaonlgeb"
+      }
+    },
+    {
+      "id": "nyjf32f1lecw50",
+      "position": {
+        "x": 834,
+        "y": 304
+      },
+      "data": {
+        "kind": "end",
+        "name": "结束",
+        "note": "通过审核的成稿",
+        "model": "",
+        "agentId": "n1k3atoaonlgeb"
+      }
+    },
+    {
+      "id": "n1k3atoaonlgeb",
+      "position": {
+        "x": 596,
+        "y": -404
+      },
+      "data": {
+        "kind": "agent",
+        "name": "答复复核助手",
+        "note": "核对信息并交由人工审核",
+        "model": ""
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "n1lyn0s61g8s1k6",
+      "source": "start",
+      "target": "rewrite",
+      "caption": ""
+    },
+    {
+      "id": "nej287b1arvtzp",
+      "source": "rewrite",
+      "target": "lookup",
+      "caption": ""
+    },
+    {
+      "id": "nvn09wl1vivtrs",
+      "source": "lookup",
+      "target": "reply",
+      "caption": ""
+    },
+    {
+      "id": "n1j64ywy1tjoudl",
+      "source": "reply",
+      "target": "end",
+      "caption": ""
+    },
+    {
+      "id": "nyr3tp016q1lbu",
+      "source": "n1nek31h1hyk823",
+      "target": "n1s13vpb1xwwgj9",
+      "caption": ""
+    },
+    {
+      "id": "nyhcgim17sh839",
+      "source": "n1s13vpb1xwwgj9",
+      "target": "n1skhxsmdy7e5p",
+      "caption": ""
+    },
+    {
+      "id": "nkmiiyfeg9nje",
+      "source": "n1skhxsmdy7e5p",
+      "target": "nwaadqxca37fi",
+      "caption": ""
+    },
+    {
+      "id": "noyxuvg30x6gm",
+      "source": "nwaadqxca37fi",
+      "target": "n1s13vpb1xwwgj9",
+      "caption": "退回修改"
+    },
+    {
+      "id": "n11553d312cd5u7",
+      "source": "nwaadqxca37fi",
+      "target": "nyjf32f1lecw50",
+      "caption": "审核通过"
+    },
+    {
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "id": "n1mew0n61wap6f5",
+      "source": "n1b24uk1a1um4a",
+      "target": "n1k3atoaonlgeb",
+      "caption": "答复初稿",
+      "mode": "sequence",
+      "payload": "用户问题、答复初稿、引用资料"
+    }
+  ]
+}

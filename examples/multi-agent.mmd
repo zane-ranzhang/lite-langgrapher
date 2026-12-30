@@ -1,0 +1,41 @@
+flowchart LR
+    subgraph agent_1 ["知识问答助手"]
+        direction TB
+        %% 备注 · 检索文档，起草带引用的回答
+        agent_1_N1(["开始"]):::c_start
+        agent_1_N2["改写查询"]:::c_llm
+        agent_1_N3["查找相关文档"]:::c_retriever
+        agent_1_N4["生成带引用的答复"]:::c_llm
+        agent_1_N5(["结束"]):::c_end
+
+        agent_1_N1 --> agent_1_N2
+        agent_1_N2 --> agent_1_N3
+        agent_1_N3 --> agent_1_N4
+        agent_1_N4 --> agent_1_N5
+    end
+
+    subgraph agent_2 ["答复复核助手"]
+        direction TB
+        %% 备注 · 核对信息并交由人工审核
+        agent_2_N1(["开始"]):::c_start
+        agent_2_N2["核对与修订"]:::c_llm
+        agent_2_N3["审核草稿"]:::c_human
+        agent_2_N4{"是否通过审核"}:::c_branch
+        agent_2_N5(["结束"]):::c_end
+
+        agent_2_N1 --> agent_2_N2
+        agent_2_N2 --> agent_2_N3
+        agent_2_N3 --> agent_2_N4
+        agent_2_N4 -->|"退回修改"| agent_2_N2
+        agent_2_N4 -->|"审核通过"| agent_2_N5
+    end
+
+    %% 传递内容 · 用户问题、答复初稿、引用资料
+    agent_1 -->|"顺序 · 答复初稿"| agent_2
+
+    classDef c_start fill:#e3f9f1,stroke:#16b483,color:#1e293b
+    classDef c_llm fill:#e7efff,stroke:#4375fa,color:#1e293b
+    classDef c_retriever fill:#ddf8f6,stroke:#0cafa7,color:#1e293b
+    classDef c_end fill:#ffeaed,stroke:#f05d6a,color:#1e293b
+    classDef c_human fill:#ffe9f2,stroke:#ee649b,color:#1e293b
+    classDef c_branch fill:#fff2dd,stroke:#f59a25,color:#1e293b
