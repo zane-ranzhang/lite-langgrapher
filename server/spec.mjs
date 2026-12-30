@@ -171,11 +171,17 @@ export function components() {
       'Use parallel for fan-out and join with join.mode all/any/count/timeout. Provide count or timeout in seconds where applicable. Failure settings use seconds and redirect needs a target.',
     ],
     example: {
-      name: '调研准出',
-      variables: [{ name: '完成', type: 'boolean' }],
+      name: 'Research review',
+      variables: [{ name: 'complete', type: 'boolean' }],
       nodes: [
         { id: 'start', type: 'start' },
-        { id: 'check', type: 'llm', structured: true, outputs: ['完成'], note: '资料是否满足准出要求？' },
+        {
+          id: 'check',
+          type: 'llm',
+          structured: true,
+          outputs: ['complete'],
+          note: 'Does the research meet all the exit criteria?',
+        },
         { id: 'route', type: 'branch' },
         { id: 'review', type: 'human' },
         { id: 'end', type: 'end' },
@@ -183,7 +189,7 @@ export function components() {
       edges: [
         { source: 'start', target: 'check' },
         { source: 'check', target: 'route' },
-        { source: 'route', target: 'end', rule: { mode: 'all', tests: [{ variable: '完成', op: 'yes' }] } },
+        { source: 'route', target: 'end', rule: { mode: 'all', tests: [{ variable: 'complete', op: 'yes' }] } },
         { source: 'route', target: 'review', rule: { mode: 'default' } },
         { source: 'review', target: 'end' },
       ],

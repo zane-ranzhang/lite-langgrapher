@@ -2,42 +2,42 @@
   "version": 5,
   "variables": [
     {
-      "name": "准出条件",
+      "name": "Exit criteria",
       "type": "text",
-      "description": "例如，覆盖五家竞品的定价、功能和来源。"
+      "description": "For example, include prices, features and sources for five competitors."
     },
     {
-      "name": "调研资料",
+      "name": "Research notes",
       "type": "text"
     },
     {
-      "name": "调研轮次",
+      "name": "Round",
       "type": "number"
     },
     {
-      "name": "调研完成",
+      "name": "Complete",
       "type": "boolean"
     },
     {
-      "name": "待补充信息",
+      "name": "Gaps",
       "type": "list"
     }
   ],
-  "name": "调研与准出判断",
+  "name": "Research review loop",
   "nodes": [
     {
       "id": "start",
       "position": {
-        "x": -74,
+        "x": -96,
         "y": 0
       },
       "data": {
         "kind": "start",
-        "name": "开始",
-        "note": "提供调研主题和准出条件。",
+        "name": "Start",
+        "note": "Provide the topic and exit criteria.",
         "model": "",
         "outputs": [
-          "准出条件"
+          "Exit criteria"
         ]
       }
     },
@@ -49,10 +49,10 @@
       },
       "data": {
         "kind": "tool",
-        "name": "搜索调研资料",
-        "note": "根据用户的调研主题搜索资料，保留来源。",
+        "name": "Research topic",
+        "note": "Search for information on the user’s topic and keep the sources.",
         "model": "",
-        "output": "调研资料"
+        "output": "Research notes"
       }
     },
     {
@@ -63,10 +63,10 @@
       },
       "data": {
         "kind": "custom",
-        "name": "记录调研轮次",
-        "note": "每轮将调研轮次加一，初始值为零。",
+        "name": "Count rounds",
+        "note": "Increment the round number by one each time, starting at zero.",
         "model": "",
-        "output": "调研轮次"
+        "output": "Round"
       }
     },
     {
@@ -77,13 +77,13 @@
       },
       "data": {
         "kind": "llm",
-        "name": "评估调研结果",
-        "note": "逐项核对以下要求，全部满足才算完成。列出缺失信息。\n{{准出条件}}\n{{调研资料}}",
+        "name": "Evaluate research",
+        "note": "Check each criterion. Mark complete only if all are met. List missing information.\n{{Exit criteria}}\n{{Research notes}}",
         "model": "GPT-4o",
         "structured": true,
         "outputs": [
-          "调研完成",
-          "待补充信息"
+          "Complete",
+          "Gaps"
         ]
       }
     },
@@ -95,8 +95,8 @@
       },
       "data": {
         "kind": "branch",
-        "name": "是否达到准出条件",
-        "note": "最多调研五轮。",
+        "name": "Check completion",
+        "note": "Run at most five rounds.",
         "model": ""
       }
     },
@@ -108,8 +108,8 @@
       },
       "data": {
         "kind": "llm",
-        "name": "生成调研报告",
-        "note": "整理结论并列出来源。\n{{调研资料}}",
+        "name": "Write report",
+        "note": "Summarize the findings and cite sources.\n{{Research notes}}",
         "model": "GPT-4o"
       }
     },
@@ -121,14 +121,14 @@
       },
       "data": {
         "kind": "tool",
-        "name": "补充调研",
-        "note": "根据缺失信息补查，合并已有资料并保留来源。",
+        "name": "Fill research gaps",
+        "note": "Research the gaps, merge with earlier findings and retain sources.",
         "model": "",
         "inputs": [
-          "调研资料",
-          "待补充信息"
+          "Research notes",
+          "Gaps"
         ],
-        "output": "调研资料"
+        "output": "Research notes"
       }
     },
     {
@@ -139,63 +139,63 @@
       },
       "data": {
         "kind": "human",
-        "name": "人工复核",
-        "note": "达到轮次上限，请人工确认尚未解决的问题。",
+        "name": "Manual review",
+        "note": "Round limit reached. Review the unresolved questions.",
         "model": "",
         "inputs": [
-          "调研资料",
-          "待补充信息"
+          "Research notes",
+          "Gaps"
         ]
       }
     },
     {
       "id": "end",
       "position": {
-        "x": -74,
+        "x": -80,
         "y": 958
       },
       "data": {
         "kind": "end",
-        "name": "结束",
-        "note": "交付调研报告或人工复核结果。",
+        "name": "End",
+        "note": "Return the report or review outcome.",
         "model": ""
       }
     }
   ],
   "edges": [
     {
-      "id": "n6xvhu08z2pao",
+      "id": "n706qjn1ofm9p5",
       "source": "start",
       "target": "search",
       "caption": ""
     },
     {
-      "id": "nogycgemno4rm",
+      "id": "n1wytrw2173gymo",
       "source": "search",
       "target": "count",
       "caption": ""
     },
     {
-      "id": "n12hcygqwe8iyd",
+      "id": "n1bivoimcbw910",
       "source": "count",
       "target": "assess",
       "caption": ""
     },
     {
-      "id": "nlsuxug5prq5f",
+      "id": "ndxiomzophifu",
       "source": "assess",
       "target": "decision",
       "caption": ""
     },
     {
-      "id": "neayoy01hwhmj3",
+      "id": "n1uzbw0wjqs1fn",
       "source": "decision",
       "target": "report",
       "rule": {
         "mode": "all",
         "tests": [
           {
-            "variable": "调研完成",
+            "variable": "Complete",
             "op": "yes",
             "value": ""
           }
@@ -204,19 +204,19 @@
       "caption": ""
     },
     {
-      "id": "nhobycd1z0oylq",
+      "id": "n4zmqe9hd0c0h",
       "source": "decision",
       "target": "supplement",
       "rule": {
         "mode": "all",
         "tests": [
           {
-            "variable": "调研完成",
+            "variable": "Complete",
             "op": "no",
             "value": ""
           },
           {
-            "variable": "调研轮次",
+            "variable": "Round",
             "op": "lt",
             "value": "5"
           }
@@ -225,7 +225,7 @@
       "caption": ""
     },
     {
-      "id": "n1lgpuvo1y1ag1x",
+      "id": "n1savmyw1vl46ru",
       "source": "decision",
       "target": "review",
       "rule": {
@@ -237,19 +237,19 @@
     {
       "sourceHandle": "right",
       "targetHandle": "right",
-      "id": "nfrt1i3lby8bh",
+      "id": "nmoer1rmm196i",
       "source": "supplement",
       "target": "count",
       "caption": ""
     },
     {
-      "id": "nrn0wl41nvh6ru",
+      "id": "ndo68e9pwfytr",
       "source": "review",
       "target": "end",
       "caption": ""
     },
     {
-      "id": "n16a5zukre06h8",
+      "id": "nipyogkoumz8f",
       "source": "report",
       "target": "end",
       "caption": ""

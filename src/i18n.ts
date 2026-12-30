@@ -660,9 +660,9 @@ export function translator(language: Locale): Translator {
 }
 
 const storageKey = 'langgraph-builder:locale'
-let locale: Locale = 'zh-CN'
+let locale: Locale = 'en'
 try {
-  if (typeof window !== 'undefined' && window.localStorage.getItem(storageKey) === 'en') locale = 'en'
+  if (typeof window !== 'undefined' && window.localStorage.getItem(storageKey) === 'zh-CN') locale = 'zh-CN'
 } catch {
   // Storage may be disabled for local files or private windows.
 }

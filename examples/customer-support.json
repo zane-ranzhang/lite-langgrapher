@@ -1,0 +1,166 @@
+{
+  "version": 4,
+  "name": "Customer support",
+  "nodes": [
+    {
+      "id": "start",
+      "position": {
+        "x": -96,
+        "y": 0
+      },
+      "data": {
+        "kind": "start",
+        "name": "Start",
+        "note": "The user’s question and conversation history",
+        "model": ""
+      }
+    },
+    {
+      "id": "intent",
+      "position": {
+        "x": -158,
+        "y": 102
+      },
+      "data": {
+        "kind": "llm",
+        "name": "Identify intent",
+        "note": "Classify the request as a product question, order inquiry or request for live support. Escalate unclear requests to a person.",
+        "model": "GPT-4o"
+      }
+    },
+    {
+      "id": "route",
+      "position": {
+        "x": -158,
+        "y": 232
+      },
+      "data": {
+        "kind": "branch",
+        "name": "Route by intent",
+        "note": "Select a service based on the user’s intent.",
+        "model": ""
+      }
+    },
+    {
+      "id": "search",
+      "position": {
+        "x": -534,
+        "y": 414
+      },
+      "data": {
+        "kind": "retriever",
+        "name": "Search help center",
+        "note": "Find relevant information and sources in product documentation and FAQs.",
+        "model": ""
+      }
+    },
+    {
+      "id": "order",
+      "position": {
+        "x": -158,
+        "y": 414
+      },
+      "data": {
+        "kind": "tool",
+        "name": "Check order status",
+        "note": "Use the verified customer and order IDs to get the latest order and shipping status.",
+        "model": ""
+      }
+    },
+    {
+      "id": "support",
+      "position": {
+        "x": 218,
+        "y": 414
+      },
+      "data": {
+        "kind": "human",
+        "name": "Contact support",
+        "note": "Share the conversation history with a support specialist and wait for their response.",
+        "model": ""
+      }
+    },
+    {
+      "id": "answer",
+      "position": {
+        "x": -158,
+        "y": 574
+      },
+      "data": {
+        "kind": "llm",
+        "name": "Draft reply",
+        "note": "Write a short, friendly reply using the service results. Ask for missing details.",
+        "model": "GPT-4o"
+      }
+    },
+    {
+      "id": "end",
+      "position": {
+        "x": -80,
+        "y": 704
+      },
+      "data": {
+        "kind": "end",
+        "name": "End",
+        "note": "Send the final reply to the user",
+        "model": ""
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "nzjtao4h1anz0",
+      "source": "start",
+      "target": "intent",
+      "caption": ""
+    },
+    {
+      "id": "n97rg52f5myql",
+      "source": "intent",
+      "target": "route",
+      "caption": ""
+    },
+    {
+      "id": "ntk1qmrmdq7u3",
+      "source": "route",
+      "target": "search",
+      "caption": "Product question"
+    },
+    {
+      "id": "n1talnowz8am1b",
+      "source": "route",
+      "target": "order",
+      "caption": "Order inquiry"
+    },
+    {
+      "id": "n16x680wfsce7d",
+      "source": "route",
+      "target": "support",
+      "caption": "Live support"
+    },
+    {
+      "id": "n1em27ft5euwpg",
+      "source": "search",
+      "target": "answer",
+      "caption": ""
+    },
+    {
+      "id": "n14pltzzxhai59",
+      "source": "order",
+      "target": "answer",
+      "caption": ""
+    },
+    {
+      "id": "nd7x8alqtessu",
+      "source": "support",
+      "target": "answer",
+      "caption": ""
+    },
+    {
+      "id": "n1u1mcb6bskd5u",
+      "source": "answer",
+      "target": "end",
+      "caption": ""
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { setLocale } from '../src/i18n.ts'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
@@ -15,6 +16,8 @@ import { parallelExample } from '../src/research.ts'
 import { mermaid, pseudocode } from '../src/generate.ts'
 import { recoveryLinks, handleRemovedTargets } from '../src/controls.ts'
 import { spec, build } from '../server/spec.mjs'
+
+setLocale('zh-CN')
 const parse = (code) =>
   execFileSync('python3', ['-c', 'import ast,sys;ast.parse(sys.stdin.read())'], { input: code })
 

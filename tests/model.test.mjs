@@ -1,3 +1,4 @@
+import { setLocale } from '../src/i18n.ts'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
@@ -11,6 +12,8 @@ import {
   layout,
 } from '../src/model.ts'
 import { mermaid, pseudocode } from '../src/generate.ts'
+
+setLocale('zh-CN')
 
 const [service, rag, review] = templates.map((t) => t.graph)
 test('editable projects round-trip without viewport or selection properties', () => {

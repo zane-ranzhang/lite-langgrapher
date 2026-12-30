@@ -55,18 +55,18 @@ test('system exports keep all subgraphs, handoffs and unique node IDs after fold
   const diagram = mermaid(graph)
   assert.equal(diagram, mermaid(demo))
   assert.equal(diagram.trim(), readFileSync('examples/multi-agent.mmd', 'utf8').trim())
-  assert.match(diagram, /agent_1 -->\|"顺序 · 答复初稿"\| agent_2/)
+  assert.match(diagram, /agent_1 -->\|"Sequence · Draft answer"\| agent_2/)
   assert.equal((diagram.match(/subgraph agent_/g) || []).length, 2)
   assert.equal((diagram.match(/-->/g) || []).length, 10)
   const program = pseudocode(graph)
   assert.equal(program.trim(), readFileSync('examples/multi-agent.py', 'utf8').trim())
   assert.match(program, /add_edge\(START, "agent_1"\)/)
   assert.doesNotMatch(program, /add_edge\(START, "agent_2"\)/)
-  assert.match(program, /select_payload\(result, fields="用户问题、答复初稿、引用资料"\)/)
+  assert.match(program, /select_payload\(result, fields="Question, draft answer, sources"\)/)
   const one = parseProject(serialize(choices[1].project))
   assert.equal(agentsOf(one).length, 1)
   assert.equal(agentsOf(one)[0].data.note, agentsOf(graph)[0].data.note)
-  assert.doesNotMatch(serialize(one), /答复复核助手|审核草稿/)
+  assert.doesNotMatch(serialize(one), /Review agent|Review draft/)
 })
 
 test('conditional routing validates each link and preserves edits when switching modes', () => {
@@ -81,7 +81,7 @@ test('conditional routing validates each link and preserves edits when switching
   assert.equal(changed.edges.at(-2).data.payload, '答复')
   assert.match(pseudocode(route), /elif matches_condition/)
   assert.doesNotMatch(pseudocode(changed), /elif matches_condition/)
-  assert.match(mermaid(changed), /并行 · 进入复核/)
+  assert.match(mermaid(changed), /Parallel · 进入复核/)
   assert.deepEqual(JSON.parse(serialize(parseProject(serialize(changed)))), JSON.parse(serialize(changed)))
 })
 
@@ -113,14 +113,14 @@ test('parallel fan-in waits for all certain inputs and missing entries are repor
     [1, 2],
     [2, 1],
   ])
-  assert.match(checkGraph(cycle)[0].message, /无法从入口到达/)
-  assert.match(pseudocode(cycle), /缺少入口/)
+  assert.match(checkGraph(cycle)[0].message, /Unreachable/)
+  assert.match(pseudocode(cycle), /No entry point/)
   const loop = makeSystem(3, [
     [1, 2],
     [2, 3],
     [3, 2],
   ])
-  assert.match(checkGraph(loop)[0].message, /无条件循环/)
+  assert.match(checkGraph(loop)[0].message, /unconditional loop/)
   const stopped = editLink(loop, loop.edges.at(-1).id, { condition: '未通过且次数不足三次' })
   assert.deepEqual(checkGraph(stopped), [])
 })

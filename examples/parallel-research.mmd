@@ -1,11 +1,11 @@
 flowchart LR
-    N1(["开始"]):::c_start
-    N2["并行分发"]:::c_parallel
-    N3["检索内部知识库"]:::c_retriever
-    N4["搜索公开资料 · 30 秒 · 重试 2 次 · 终止流程"]:::c_tool
-    N5["结果汇合 · 等待全部完成"]:::c_join
-    N6["生成报告"]:::c_llm
-    N7(["结束"]):::c_end
+    N1(["Start"]):::c_start
+    N2["Parallel split"]:::c_parallel
+    N3["Search internal knowledge"]:::c_retriever
+    N4["Search public sources · 30s · 2 retries · Stop workflow"]:::c_tool
+    N5["Join · Wait for all"]:::c_join
+    N6["Write report"]:::c_llm
+    N7(["End"]):::c_end
 
     N1 --> N2
     N2 --> N3

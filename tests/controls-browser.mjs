@@ -19,6 +19,7 @@ const take = async (name) => {
   await page.screenshot({ path: '/tmp/lite-' + name + '.png' })
 }
 try {
+  await page.addInitScript(() => localStorage.setItem('langgraph-builder:locale', 'zh-CN'))
   await page.goto(pathToFileURL('dist/index.html').href)
   await loc('.tool-item').first().waitFor()
   assert.doesNotMatch(await loc('.library-list').innerText(), /子图/)

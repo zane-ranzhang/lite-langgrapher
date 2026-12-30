@@ -8,13 +8,15 @@
 
 <p align="center">
   <a href="https://github.com/zane-ranzhang/lite-langgrapher/raw/refs/heads/main/Lite-LangGrapher-offline.zip"><strong>Download offline edition</strong></a> ·
+  <a href="GUIDE.md">User guide</a> ·
   <a href="examples/">Examples</a> ·
-  <a href="README.md">简体中文</a>
+  <a href="MCP.md">MCP setup</a> ·
+  <a href="README.cn.md">Simplified Chinese</a>
 </p>
 
 Sketch a path through your workflow, then refine it into a full LangGraph design on the same canvas. You decide when to introduce typed State, conditional routing, parallel branches, error handling, and handoffs between agents.
 
-**Unzip the download and open `index.html` in a desktop browser.** Choose English in the top bar. The editor works offline without an account, server, or model key.
+**Unzip the download and open `index.html` in a desktop browser.** The editor opens in English by default. The language menu in the top bar lets you switch to Simplified Chinese and remembers your choice. You can work offline without an account, server, or model key.
 
 ![Lite LangGrapher showing a customer support workflow with three routes](docs/editor-en.png)
 
@@ -28,15 +30,24 @@ Sketch a path through your workflow, then refine it into a full LangGraph design
 
 ## Try a workflow
 
-Open the **Research review loop** template. The evaluation node checks sources against the supplied criteria and writes a Boolean decision and a list of gaps. The next branch sends a completed review to report generation, repeats incomplete research for up to five rounds, and sends unresolved cases to a human. To change the limit, edit the branch condition. The evaluation prompt can stay the same.
+Open **Templates → Research review loop**. This example separates the model’s judgment from the decision about what happens next.
+
+1. **Define success.** Supply exit criteria such as “Include pricing, key features, and a source link for each of five competitors.”
+2. **Ask the model to evaluate the evidence.** **Evaluate research** reads `{{Exit criteria}}` and `{{Research notes}}`. It writes a Boolean named `Complete` and a list named `Gaps`.
+3. **Route on the result.** If the research is complete, write the report. Otherwise, fill in the gaps until the fifth round, then send any unresolved questions to a reviewer.
+
+To limit the workflow to three rounds, edit the condition on the connection to **Fill research gaps**. The evaluation prompt can stay the same.
+
+## Examples and exports
 
 | Editable example | Preview | Exported design |
 | --- | --- | --- |
+| [Customer support](examples/customer-support.json) | [PNG](examples/customer-support.png) · [With notes](examples/customer-support-remarks.png) | [Mermaid](examples/customer-support.mmd) · [Python pseudocode](examples/customer-support.py) |
 | [Research review loop](examples/research-review.json) | [PNG](examples/research-review.png) | [Mermaid](examples/research-review.mmd) · [Python pseudocode](examples/research-review.py) |
 | [Parallel research](examples/parallel-research.json) | [PNG](examples/parallel-research.png) | [Mermaid](examples/parallel-research.mmd) · [Python pseudocode](examples/parallel-research.py) |
 | [Two agents with a handoff](examples/multi-agent.json) | [PNG](examples/multi-agent.png) | [Mermaid](examples/multi-agent.mmd) · [Python pseudocode](examples/multi-agent.py) |
 
-The examples in this repository use Chinese labels. For English labels, select English before opening a built-in template. Save your current design as JSON before importing a file.
+Download an example JSON file, open the workflow name menu, and choose **Open workflow**. Save your current design as JSON first because importing replaces the canvas.
 
 Validate the graph to locate missing connections, incomplete conditions, and missing upstream writes. Export the full system or one agent. PNGs can include notes and I/O, and Mermaid supports vertical, horizontal, and mixed layouts. The editor checks structure without running the graph. Python pseudocode outlines the implementation. You supply the business logic, model and tool calls, and custom synchronization policies.
 
@@ -61,7 +72,7 @@ After building, run `npm run --silent mcp:config` and merge the generated server
 
 New workflows open in your browser. Changes to existing workflows appear as drafts you can compare, accept, or discard. Keep local links private. Use `open_workflow` to get a fresh link after restarting the service.
 
-The offline editor autosaves in your browser. MCP projects live in a separate SQLite workspace under `~/Lite LangGrapher`, configurable with `--workspace`. Use JSON to transfer designs. Your agent's model may receive workflow content, so keep secrets out of diagrams. See the [MCP tool reference in Chinese](MCP.md).
+The offline editor autosaves in your browser. MCP projects live in a separate SQLite workspace under `~/Lite LangGrapher`, configurable with `--workspace`. Use JSON to transfer designs. Your agent's model may receive workflow content, so keep secrets out of diagrams. See the [MCP setup guide and tool reference](MCP.md).
 
 ## Contribute
 

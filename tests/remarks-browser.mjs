@@ -45,6 +45,7 @@ const checkTitles = async (selector) => {
   }
 }
 try {
+  await page.addInitScript(() => localStorage.setItem('langgraph-builder:locale', 'zh-CN'))
   await page.goto(process.argv[2] ?? pathToFileURL('dist/index.html').href)
   await page.waitForSelector('.block')
   await wait()

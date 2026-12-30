@@ -659,7 +659,7 @@ function App({ initial }: { initial?: Snapshot }) {
             </button>
             {menu === 'language' && (
               <div className="popover language-options">
-                {(['zh-CN', 'en'] as const).map((lang) => (
+                {(['en', 'zh-CN'] as const).map((lang) => (
                   <button
                     key={lang}
                     lang={lang}

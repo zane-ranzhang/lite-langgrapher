@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "name": "知识问答与人工复核",
+  "name": "Knowledge base Q&A with human review",
   "nodes": [
     {
       "id": "start",
@@ -10,8 +10,8 @@
       },
       "data": {
         "kind": "start",
-        "name": "开始",
-        "note": "用户的问题",
+        "name": "Start",
+        "note": "The user’s question",
         "model": "",
         "agentId": "n1b24uk1a1um4a"
       }
@@ -24,8 +24,8 @@
       },
       "data": {
         "kind": "llm",
-        "name": "改写查询",
-        "note": "结合上下文将问题改写为简短、独立的检索语句。",
+        "name": "Rewrite query",
+        "note": "Turn the question into a concise standalone search query using the conversation context.",
         "model": "GPT-4o",
         "agentId": "n1b24uk1a1um4a"
       }
@@ -38,8 +38,8 @@
       },
       "data": {
         "kind": "retriever",
-        "name": "查找相关文档",
-        "note": "检索内部知识库，选出最匹配的 5 个片段并保留来源。",
+        "name": "Find documents",
+        "note": "Retrieve the five best matches from the internal knowledge base and keep their sources.",
         "model": "",
         "agentId": "n1b24uk1a1um4a"
       }
@@ -52,8 +52,8 @@
       },
       "data": {
         "kind": "llm",
-        "name": "生成带引用的答复",
-        "note": "依据文档起草带引用的答复。资料不足时标记待补充的问题。",
+        "name": "Draft answer with citations",
+        "note": "Draft an answer with citations from the retrieved documents. Flag any questions the sources cannot answer.",
         "model": "GPT-4o",
         "agentId": "n1b24uk1a1um4a"
       }
@@ -66,8 +66,8 @@
       },
       "data": {
         "kind": "end",
-        "name": "结束",
-        "note": "把答复初稿、引用和原始问题交给复核助手",
+        "name": "End",
+        "note": "Send the draft, sources, and original question to the review agent.",
         "model": "",
         "agentId": "n1b24uk1a1um4a"
       }
@@ -80,8 +80,8 @@
       },
       "data": {
         "kind": "agent",
-        "name": "知识问答助手",
-        "note": "检索文档，起草带引用的回答",
+        "name": "Research agent",
+        "note": "Retrieve documents and draft an answer with citations.",
         "model": ""
       }
     },
@@ -93,8 +93,8 @@
       },
       "data": {
         "kind": "start",
-        "name": "开始",
-        "note": "接收用户问题、答复初稿和引用",
+        "name": "Start",
+        "note": "Receive the question, draft answer, and sources.",
         "model": "",
         "agentId": "n1k3atoaonlgeb"
       }
@@ -107,8 +107,8 @@
       },
       "data": {
         "kind": "llm",
-        "name": "核对与修订",
-        "note": "核对答复和来源是否一致。如有审核意见，根据意见修改。",
+        "name": "Verify and revise",
+        "note": "Verify the answer against its sources. Revise it using any reviewer feedback.",
         "model": "GPT-4o",
         "agentId": "n1k3atoaonlgeb"
       }
@@ -121,8 +121,8 @@
       },
       "data": {
         "kind": "human",
-        "name": "审核草稿",
-        "note": "请审核内容，返回是否通过与修改意见。",
+        "name": "Review draft",
+        "note": "Review the content and return a decision and feedback.",
         "model": "",
         "agentId": "n1k3atoaonlgeb"
       }
@@ -135,8 +135,8 @@
       },
       "data": {
         "kind": "branch",
-        "name": "是否通过审核",
-        "note": "按人工审核结果分流。",
+        "name": "Check approval",
+        "note": "Choose a path based on the reviewer’s decision.",
         "model": "",
         "agentId": "n1k3atoaonlgeb"
       }
@@ -149,8 +149,8 @@
       },
       "data": {
         "kind": "end",
-        "name": "结束",
-        "note": "通过审核的成稿",
+        "name": "End",
+        "note": "Approved draft",
         "model": "",
         "agentId": "n1k3atoaonlgeb"
       }
@@ -163,8 +163,8 @@
       },
       "data": {
         "kind": "agent",
-        "name": "答复复核助手",
-        "note": "核对信息并交由人工审核",
+        "name": "Review agent",
+        "note": "Check the facts and request human approval.",
         "model": ""
       }
     }
@@ -216,13 +216,13 @@
       "id": "noyxuvg30x6gm",
       "source": "nwaadqxca37fi",
       "target": "n1s13vpb1xwwgj9",
-      "caption": "退回修改"
+      "caption": "Revise"
     },
     {
       "id": "n11553d312cd5u7",
       "source": "nwaadqxca37fi",
       "target": "nyjf32f1lecw50",
-      "caption": "审核通过"
+      "caption": "Approved"
     },
     {
       "sourceHandle": "right",
@@ -230,9 +230,9 @@
       "id": "n1mew0n61wap6f5",
       "source": "n1b24uk1a1um4a",
       "target": "n1k3atoaonlgeb",
-      "caption": "答复初稿",
+      "caption": "Draft answer",
       "mode": "sequence",
-      "payload": "用户问题、答复初稿、引用资料"
+      "payload": "Question, draft answer, sources"
     }
   ]
 }

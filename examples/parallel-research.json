@@ -2,37 +2,37 @@
   "version": 6,
   "variables": [
     {
-      "name": "调研主题",
+      "name": "Topic",
       "type": "text"
     },
     {
-      "name": "内部资料",
+      "name": "Internal sources",
       "type": "text"
     },
     {
-      "name": "公开资料",
+      "name": "Public sources",
       "type": "text"
     },
     {
-      "name": "调研报告",
+      "name": "Research report",
       "type": "text"
     }
   ],
-  "name": "并行调研与汇总",
+  "name": "Parallel research",
   "nodes": [
     {
       "id": "start",
       "position": {
-        "x": 286,
+        "x": 264,
         "y": 0
       },
       "data": {
         "kind": "start",
-        "name": "开始",
+        "name": "Start",
         "note": "",
         "model": "",
         "outputs": [
-          "调研主题"
+          "Topic"
         ]
       }
     },
@@ -44,11 +44,11 @@
       },
       "data": {
         "kind": "parallel",
-        "name": "并行分发",
+        "name": "Parallel split",
         "note": "",
         "model": "",
         "inputs": [
-          "调研主题"
+          "Topic"
         ]
       }
     },
@@ -60,13 +60,13 @@
       },
       "data": {
         "kind": "retriever",
-        "name": "检索内部知识库",
+        "name": "Search internal knowledge",
         "note": "",
         "model": "",
         "inputs": [
-          "调研主题"
+          "Topic"
         ],
-        "output": "内部资料"
+        "output": "Internal sources"
       }
     },
     {
@@ -77,13 +77,13 @@
       },
       "data": {
         "kind": "tool",
-        "name": "搜索公开资料",
+        "name": "Search public sources",
         "note": "",
         "model": "",
         "inputs": [
-          "调研主题"
+          "Topic"
         ],
-        "output": "公开资料",
+        "output": "Public sources",
         "failure": {
           "timeout": 30,
           "retries": 2,
@@ -100,15 +100,15 @@
       },
       "data": {
         "kind": "join",
-        "name": "结果汇合",
+        "name": "Join",
         "note": "",
         "model": "",
         "join": {
           "mode": "all"
         },
         "inputs": [
-          "内部资料",
-          "公开资料"
+          "Internal sources",
+          "Public sources"
         ]
       }
     },
@@ -120,72 +120,72 @@
       },
       "data": {
         "kind": "llm",
-        "name": "生成报告",
-        "note": "对照两个来源，总结结论并标出分歧。",
+        "name": "Write report",
+        "note": "Compare both sources. Summarize conclusions and flag disagreements.",
         "model": "GPT-4o",
         "inputs": [
-          "内部资料",
-          "公开资料"
+          "Internal sources",
+          "Public sources"
         ],
-        "output": "调研报告"
+        "output": "Research report"
       }
     },
     {
       "id": "end",
       "position": {
-        "x": 286,
+        "x": 280,
         "y": 742
       },
       "data": {
         "kind": "end",
-        "name": "结束",
+        "name": "End",
         "note": "",
         "model": "",
         "inputs": [
-          "调研报告"
+          "Research report"
         ]
       }
     }
   ],
   "edges": [
     {
-      "id": "nbckf2y1gupk0g",
+      "id": "n41ulin1wk4wbc",
       "source": "start",
       "target": "parallel",
       "caption": ""
     },
     {
-      "id": "n14009v317ldvq0",
+      "id": "nd214n9je34t6",
       "source": "parallel",
       "target": "retriever",
       "caption": ""
     },
     {
-      "id": "n1lwqgv91nnqot5",
+      "id": "ngaonpk1etogd0",
       "source": "parallel",
       "target": "tool",
       "caption": ""
     },
     {
-      "id": "n1wwwydfh9fx2i",
+      "id": "npfjtryss8sel",
       "source": "retriever",
       "target": "join",
       "caption": ""
     },
     {
-      "id": "n1cvv53bq4nwtg",
+      "id": "n1yzbf2mtaj5fd",
       "source": "tool",
       "target": "join",
       "caption": ""
     },
     {
-      "id": "n13gsmzoan351m",
+      "id": "nrmwrzqdd2jdx",
       "source": "join",
       "target": "llm",
       "caption": ""
     },
     {
-      "id": "nnvr4ckluie02",
+      "id": "nz3brk5w42s10",
       "source": "llm",
       "target": "end",
       "caption": ""

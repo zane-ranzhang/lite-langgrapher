@@ -1,18 +1,18 @@
 flowchart TD
-    N1(["开始"]):::c_start
-    N2["识别用户意图"]:::c_llm
-    N3{"意图路由"}:::c_branch
-    N4["检索知识库"]:::c_retriever
-    N5["查询订单状态"]:::c_tool
-    N6["转接人工客服"]:::c_human
-    N7["生成回复"]:::c_llm
-    N8(["结束"]):::c_end
+    N1(["Start"]):::c_start
+    N2["Identify intent"]:::c_llm
+    N3{"Route by intent"}:::c_branch
+    N4["Search help center"]:::c_retriever
+    N5["Check order status"]:::c_tool
+    N6["Contact support"]:::c_human
+    N7["Draft reply"]:::c_llm
+    N8(["End"]):::c_end
 
     N1 --> N2
     N2 --> N3
-    N3 -->|"知识咨询"| N4
-    N3 -->|"订单查询"| N5
-    N3 -->|"人工服务"| N6
+    N3 -->|"Product question"| N4
+    N3 -->|"Order inquiry"| N5
+    N3 -->|"Live support"| N6
     N4 --> N7
     N5 --> N7
     N6 --> N7

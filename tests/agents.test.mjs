@@ -1,3 +1,4 @@
+import { setLocale } from '../src/i18n.ts'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
@@ -21,6 +22,8 @@ import {
 } from '../src/model.ts'
 import { snapMoves, translateChildren } from '../src/snap.ts'
 import { pseudocode, mermaid } from '../src/generate.ts'
+
+setLocale('zh-CN')
 
 const example = templates[0].graph
 const initial = wrapAgent(example, example.nodes, '接待', '分流客户')

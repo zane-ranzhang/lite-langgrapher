@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { mkdtemp } from 'node:fs/promises'
+import { mkdtemp, readFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { setTimeout as wait } from 'node:timers/promises'
@@ -37,7 +37,12 @@ try {
   const catalog = await call('get_components')
   assert.ok(!catalog.components.some(({ type }) => type === 'subgraph'))
   await call('create_workflow', { name: 'Removed type', nodes: [{ id: 'old', type: 'subgraph' }] }, true)
-  const create = await call('create_workflow', catalog.example)
+  assert.doesNotMatch(JSON.stringify(catalog), /\p{Script=Han}/u)
+  const guide = await readFile(new URL('../MCP.md', import.meta.url), 'utf8')
+  const sample = guide.split('## Example request')[1].split('```json')[1].split('```')[0]
+  const request = JSON.parse(sample)
+  assert.deepEqual(request, catalog.example)
+  const create = await call('create_workflow', request)
   assert.equal(create.valid, true)
   const ref = { workflow_id: create.workflow_id }
   const base = { ...ref, base_version: 1 }
@@ -91,19 +96,19 @@ try {
   })
   await page.goto(local.href)
   const click = (name) => page.getByRole('button', { name, exact: true }).click()
-  await page.getByText('AI 修改预览', { exact: true }).waitFor()
+  await page.getByText('Preview AI changes', { exact: true }).waitFor()
   await page.locator('.review-list summary').first().click()
-  await page.getByText(/间隔 1 秒/).waitFor()
+  await page.getByText(/1s delay/).waitFor()
   await wait(230)
   await page.screenshot({ path: '/tmp/lite-review.png' })
-  await click('对比原流程')
-  await click('接受修改')
+  await click('Compare original')
+  await click('Accept changes')
   await page.locator('.project-name').filter({ hasText: '调研确认流程' }).waitFor()
   let saved = await call('get_workflow', ref)
   assert.equal(saved.version, 2)
   assert.equal(saved.needs_review, false)
   await page.locator('.block[title="评估准出标准"]').click()
-  await page.getByRole('textbox', { name: '节点名称' }).fill('人工更新后的标题')
+  await page.getByRole('textbox', { name: 'Node name' }).fill('人工更新后的标题')
   for (let attempt = 0; attempt < 30; attempt++) {
     await wait(120)
     saved = await call('get_workflow', ref)
@@ -112,14 +117,14 @@ try {
   assert.equal(saved.version, 3)
   assert.ok(saved.workflow.nodes.some((n) => n.name === '人工更新后的标题'))
   await call('restore_version', { ...ref, base_version: 3, version: 1 })
-  await click('放弃修改')
+  await click('Discard changes')
   await page.locator('.workspace-banner').waitFor({ state: 'detached' })
   saved = await call('get_workflow', ref)
   assert.equal(saved.version, 3)
   assert.equal(saved.needs_review, false)
   await call('export_workflow', { ...ref, format: 'png', show_io: true, show_remarks: true })
   await call('restore_version', { ...ref, base_version: 3, version: 1 })
-  await click('接受修改')
+  await click('Accept changes')
   await page.locator('.project-name').filter({ hasText: catalog.example.name }).waitFor()
   await browser.close()
   await mcp.close()

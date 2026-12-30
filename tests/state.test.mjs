@@ -19,6 +19,8 @@ import { pseudocode, mermaid } from '../src/generate.ts'
 import { edgeLabel, saveVariable, usage, reads } from '../src/state.ts'
 import { setLocale } from '../src/i18n.ts'
 
+setLocale('zh-CN')
+
 test('simple projects remain v4, and the backward-compatible copy contains only textual conditions', () => {
   const v4 = serialize(templates[0].graph)
   assert.equal(JSON.parse(v4).version, 4)

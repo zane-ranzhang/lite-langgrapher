@@ -16,11 +16,11 @@ def run(name, matches=()):
         return task
 
     def call_llm(*, model, prompt, state):
-        if prompt.startswith("核对"):
+        if prompt.startswith("Verify the answer"):
             assert state["handoff"] == {"agent_1": {"draft": "答复", "sources": ["来源"]}}
             events.append("review")
             return "verified"
-        if prompt.startswith("依据"):
+        if prompt.startswith("Draft an answer"):
             events.append("draft")
             return "答复"
         events.append("rewrite")
@@ -29,13 +29,13 @@ def run(name, matches=()):
     def select_payload(result, fields):
         if fields == "答复":
             return result["custom_1_result"]
-        assert fields == "用户问题、答复初稿、引用资料"
+        assert fields == "Question, draft answer, sources"
         return {"draft": result["llm_3_result"], "sources": result["retriever_2_result"]}
 
     def wait_for_human(request):
         assert request["context"]["llm_1_result"] == "verified"
         events.append("approved")
-        return "审核通过"
+        return "Approved"
 
     def choose_path(state, **kwargs):
         return state["human_2_result"]

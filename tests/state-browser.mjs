@@ -46,6 +46,7 @@ try {
     if (!localStorage.getItem('langgraph-builder:canvas:1'))
       localStorage.setItem('langgraph-builder:canvas:1', copy)
   }, original)
+  await page.addInitScript(() => localStorage.setItem('langgraph-builder:locale', 'zh-CN'))
   await page.goto(url)
   await page.getByText('Earlier canvas', { exact: true }).waitFor()
   await click('模板库')
