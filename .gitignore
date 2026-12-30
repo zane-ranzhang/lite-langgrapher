@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+.env
+.env.*
+.vscode/
+.idea/
+.codex/
+__pycache__/
+*.tsbuildinfo
+mcp-config.local.json
+*.sqlite*
+rollback/
+LangGraph-Builder-offline.zip
